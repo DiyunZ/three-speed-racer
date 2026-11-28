@@ -155,9 +155,14 @@ The full list with masses and sources is in [`docs/bill-of-materials.csv`](docs/
 
 ## Theme
 
-For the quality event the car wears a Bullet Bill shell in place of the impact cap. Decoration is excluded from the weight and cost events. Daniel Cai modelled the shell, and the arms follow the proportions of a community model on MakerWorld.
+For the quality event the car wears a Bullet Bill shell in place of the impact cap, with an LED strip that glows through the gap at the tail and under the body. Decoration is excluded from the weight and cost events. Daniel Cai modelled the shell.
 
-<img src="media/bullet-bill-theme.png" width="50%" alt="CAD of the car inside its Bullet Bill shell with two arms">
+<p>
+<img src="media/photo-theme.jpg" width="56%" alt="The finished car inside its black Bullet Bill shell, glowing purple at the tail and underneath">
+<img src="media/bullet-bill-theme.png" width="40%" alt="Fusion model of the shell with two 3D arms">
+</p>
+
+The Fusion model also has 3D arms, drawn to the proportions of a community model on MakerWorld.
 
 ## Files
 

@@ -3,9 +3,11 @@
 A 3D-printed RC car with a three-speed gearbox and a mechanical reverse, all shifted by one hobby servo. Built for the Robot Heptathlon, the semester project of ME 371 Mechanical Design II at the University of Illinois, fall 2026, by Group 17: Arthur Zhou, Daniel Cai, Diyun Zheng and Max Tomasella.
 
 <p>
-<img src="media/racer-cad.png" width="52%" alt="CAD model of the racer with its impact cap on the roof">
-<img src="media/shifting.gif" width="44%" alt="Fusion animation of the cam disc moving the two shift forks through reverse, first, second and third">
+<img src="media/photo-front.jpg" width="49%" alt="The finished car seen from the front left, with its red impact cap on the roof">
+<img src="media/racer-cad.png" width="49%" alt="Fusion model of the car from the same side">
 </p>
+
+The car as built, and the Fusion model it was printed from.
 
 ## The brief
 
@@ -45,15 +47,21 @@ Every gear pair stays in mesh, and a dog clutch picks which driven gear turns th
 The gears are module 1 with a 20° pressure angle. Each forward pair has a tooth sum of 65, so all three share one centre distance of 32.6 mm. The 13-tooth pinion is profile-shifted to avoid undercut.
 
 <p>
-<img src="media/gearbox-internal.jpg" width="53%" alt="Gearbox with the left side plate removed: motor, input clusters, driven gears and cam disc">
-<img src="media/dog-clutch.png" width="45%" alt="Hex axle with four driven gears and two dog-clutch sleeves">
+<img src="media/photo-underside.jpg" width="36%" alt="Underside of the finished car showing the motor, both gear clusters, the driven gears on the rear axle and the two white shift forks">
+<img src="media/gearbox-internal.jpg" width="62%" alt="Gearbox in CAD with the left side plate removed: motor, input clusters, driven gears and cam disc">
 </p>
 
+The photo shows the finished car from below. The motor sits in the middle with a gear cluster on each side, the driven gears and the two white shift forks are on the rear axle, and the servo stands behind it under the black cam disc.
+
 Two sliding sleeves sit on hex carriers between the driven gears: one between 1st and 3rd, one between 2nd and reverse. Each sleeve face has three 40° dogs that drop into pockets in the gear web, with 3 mm of engagement after a 4 mm stroke.
+
+<img src="media/dog-clutch.png" width="55%" alt="Hex axle with four driven gears and two dog-clutch sleeves">
 
 ### Shifting: one servo and one cam disc
 
 The servo turns a flat cam disc with two slots. A pin on each shift fork rides in one slot, and the forks slide on 3 mm rails. The detents for reverse, 1st, 2nd and 3rd are 50° apart. Between two detents the leaving sleeve is fully out before the arriving sleeve starts to enter, so two gears can never lock at once.
+
+<img src="media/shifting.gif" width="62%" alt="Fusion animation of the cam disc moving the two shift forks through reverse, first, second and third">
 
 <p>
 <img src="media/cam-and-forks.png" width="45%" alt="Cam disc on the servo horn with the two shift forks below it">
@@ -87,7 +95,7 @@ A 3 kg mass falling 0.25 m arrives with 7.4 J. A spring-in-series model of the f
 </p>
 <p>
 <img src="media/impact-pad.png" width="40%" alt="Underside of the TPU impact pad showing the S-shaped ribs">
-<img src="media/racer-underside.png" width="34%" alt="Underside of the car">
+<img src="media/photo-front-right.jpg" width="45%" alt="Strike cap in its orange holder on the top deck of the finished car">
 </p>
 
 The three TPU parts add up to 13.2 cm³ of the 50 cm³ allowed.
@@ -122,7 +130,7 @@ Cloud file ids have been replaced with `YOUR_FILE_ID`, so the builders that open
 
 ## Build
 
-The chassis is PLA printed with 3 walls and 25 % grid infill, and the gears are PLA as well. The pad and the front wheels are Bambu TPU for AMS. The rear axle was designed as a turned 6061 hex bar, and the car as built runs a printed PLA axle of the same hex section on two F686ZZ flanged bearings.
+The chassis is PLA printed with 3 walls and 25 % grid infill, and the gears are PLA as well. The pad and the front wheels are Bambu TPU for AMS. The rear axle was designed as a turned 6061 hex bar, and the car as built runs a printed PLA axle of the same hex section on two F686ZZ flanged bearings. The rear wheels and tyres were bought separately.
 
 | | Value | Goal |
 |---|---|---|
@@ -133,6 +141,10 @@ The chassis is PLA printed with 3 walls and 25 % grid infill, and the gears are 
 
 The full list with masses and sources is in [`docs/bill-of-materials.csv`](docs/bill-of-materials.csv).
 
+<p>
+<img src="media/photo-rear-left.jpg" width="49%" alt="Finished car from the rear left, with the battery connector hanging from the wiring port and the IR receiver on the back">
+<img src="media/photo-rear-right.jpg" width="49%" alt="Finished car from the rear right, with the cam disc and servo horn visible through the deck opening">
+</p>
 <p>
 <img src="media/racer-side.png" width="40%" alt="Left side view of the car">
 <img src="media/racer-rear.png" width="30%" alt="Rear three-quarter view of the car">

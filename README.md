@@ -21,6 +21,8 @@ The course supplies a kit: one TT gearmotor, one SG90 servo, an Arduino UNO with
 | Economics | 10 | Cost of everything that is not in the kit | $35 |
 | Quality | 10 | Build quality, theme and the customer's own need | Three reliable gears from one servo |
 
+At the final demo on 19 November 2026 the car met the customer's goal in all seven events.
+
 Three rules shaped the design:
 
 - The motor must turn the same way in every event, so reverse has to be mechanical.

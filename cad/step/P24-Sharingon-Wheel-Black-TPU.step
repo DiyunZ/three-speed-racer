@@ -5,12 +5,14 @@ HEADER;
  */
 
 FILE_DESCRIPTION(
-/* description */ ('Front roller D30'),
+/* description */ (
+'Front wheel, 30 x 8 mm, two 683ZZ bearings. 3D-printed Bambu TPU for 
+AMS.'),
 /* implementation_level */ '2;1');
 
 FILE_NAME(
-/* name */ 'front_wheel_v1.step',
-/* time_stamp */ '2026-11-04T17:45:17-06:00',
+/* name */ 'P24-Sharingon-Wheel-Black-TPU.step',
+/* time_stamp */ '2026-11-27T21:24:19-06:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -25,7 +27,7 @@ DATA;
 #11=SHAPE_REPRESENTATION_RELATIONSHIP('SRR','None',#1785,#12);
 #12=ADVANCED_BREP_SHAPE_REPRESENTATION('',(#14),#1777);
 #13=STYLED_ITEM('',(#1795),#14);
-#14=MANIFOLD_SOLID_BREP('Front roller',#1030);
+#14=MANIFOLD_SOLID_BREP('Front wheel, 30 x 8 mm, two 683ZZ bearings',#1030);
 #15=FACE_BOUND('',#111,.T.);
 #16=FACE_BOUND('',#112,.T.);
 #17=FACE_BOUND('',#113,.T.);
@@ -1841,16 +1843,19 @@ SOLID_ANGLE_UNIT()
 #1784=PRODUCT_DEFINITION_SHAPE('',$,#1787);
 #1785=SHAPE_REPRESENTATION('',(#1043),#1777);
 #1786=PRODUCT_DEFINITION_CONTEXT('part definition',#1791,'design');
-#1787=PRODUCT_DEFINITION('P24','P24 Sharingon Wheel',#1788,#1786);
+#1787=PRODUCT_DEFINITION('P24','P24 Sharingon Wheel - Black TPU',#1788,
+#1786);
 #1788=PRODUCT_DEFINITION_FORMATION('',$,#1793);
-#1789=PRODUCT_RELATED_PRODUCT_CATEGORY('P24 Sharingon Wheel',
-'P24 Sharingon Wheel',(#1793));
+#1789=PRODUCT_RELATED_PRODUCT_CATEGORY(
+'P24 Sharingon Wheel - Black TPU','P24 Sharingon Wheel - Black TPU',(#1793));
 #1790=APPLICATION_PROTOCOL_DEFINITION('international standard',
 'automotive_design',2009,#1791);
 #1791=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #1792=PRODUCT_CONTEXT('part definition',#1791,'mechanical');
-#1793=PRODUCT('P24','P24 Sharingon Wheel','Front roller D30',(#1792));
+#1793=PRODUCT('P24','P24 Sharingon Wheel - Black TPU',
+'Front wheel, 30 x 8 mm, two 683ZZ bearings. 3D-printed Bambu TPU for 
+AMS.',(#1792));
 #1794=PRESENTATION_STYLE_ASSIGNMENT((#1796));
 #1795=PRESENTATION_STYLE_ASSIGNMENT((#1797));
 #1796=SURFACE_STYLE_USAGE(.BOTH.,#1798);
@@ -1860,10 +1865,11 @@ SOLID_ANGLE_UNIT()
 #1800=SURFACE_STYLE_FILL_AREA(#1802);
 #1801=SURFACE_STYLE_FILL_AREA(#1803);
 #1802=FILL_AREA_STYLE('Steel - Satin',(#1804));
-#1803=FILL_AREA_STYLE('G17 graphite',(#1805));
+#1803=FILL_AREA_STYLE('G17 - Black polymer',(#1805));
 #1804=FILL_AREA_STYLE_COLOUR('Steel - Satin',#1806);
-#1805=FILL_AREA_STYLE_COLOUR('G17 graphite',#1807);
+#1805=FILL_AREA_STYLE_COLOUR('G17 - Black polymer',#1807);
 #1806=COLOUR_RGB('Steel - Satin',0.627450980392157,0.627450980392157,0.627450980392157);
-#1807=COLOUR_RGB('G17 graphite',0.227450980392157,0.243137254901961,0.266666666666667);
+#1807=COLOUR_RGB('G17 - Black polymer',0.12156862745098,0.12156862745098,
+0.133333333333333);
 ENDSEC;
 END-ISO-10303-21;

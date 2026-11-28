@@ -3,7 +3,7 @@
 A 3D-printed RC car with a three-speed gearbox and a mechanical reverse, all shifted by one hobby servo. Built for the Robot Heptathlon, the semester project of ME 371 Mechanical Design II at the University of Illinois, fall 2026, by Group 17: Arthur Zhou, Daniel Cai, Diyun Zheng and Max Tomasella.
 
 <p>
-<img src="media/racer-cad.png" width="54%" alt="CAD model of the racer with its impact cap on the roof">
+<img src="media/racer-cad.png" width="52%" alt="CAD model of the racer with its impact cap on the roof">
 <img src="media/shifting.gif" width="44%" alt="Fusion animation of the cam disc moving the two shift forks through reverse, first, second and third">
 </p>
 
@@ -107,7 +107,7 @@ The drivetrain model says the speed run is limited by motor power, not by gearin
 
 ## CAD by script
 
-The Fusion 360 model was built and revised through Fusion's Python API. Every part is its own document, and the assembly contains only inserted parts and relationships: about 50 inserts, 16 joints and 13 motion links that turn the gears at their real ratios. Dragging the cam disc in Fusion pushes the pins, forks and sleeves through a contact set.
+The Fusion 360 model was built and revised through Fusion's Python API. Every part is its own document, and the assembly contains only inserted parts and relationships: 83 inserted occurrences and 49 joints, with motion links that turn the gears at their real ratios. Dragging the cam disc in Fusion pushes the pins, forks and sleeves through a contact set.
 
 | File | Role |
 |---|---|
@@ -129,11 +129,17 @@ The chassis is PLA printed with 3 walls and 25 % grid infill, and the gears are 
 | Printed parts | 26 part numbers in PLA, 3 parts in TPU | |
 | Cost of non-kit material | $27.44 | $35 |
 | Mass with six AA cells, before the impact structure was fitted | 617 g measured | |
-| Envelope without the cap | 203 × 161 × 96 mm | |
+| Envelope with the impact cap | 203 × 160 × 111 mm | |
 
 The full list with masses and sources is in [`docs/bill-of-materials.csv`](docs/bill-of-materials.csv).
 
-<img src="media/assembly-drawing.png" width="80%" alt="Assembly drawing with overall dimensions">
+<p>
+<img src="media/racer-side.png" width="40%" alt="Left side view of the car">
+<img src="media/racer-rear.png" width="30%" alt="Rear three-quarter view of the car">
+<img src="media/racer-top.png" width="22%" alt="Top view of the car">
+</p>
+
+<img src="media/assembly-drawing.png" width="80%" alt="Assembly drawing of the September design with overall dimensions">
 
 ## Theme
 
@@ -147,7 +153,7 @@ For the quality event the car wears a Bullet Bill shell in place of the impact c
 |---|---|
 | `analysis/` | Drivetrain, shift cam and impact calculations |
 | `fusion/` | Fusion 360 API scripts and the assembly layout |
-| `cad/` | STEP and STL exports of the side plates, front wheel, impact pad, pad holder, strike cap and dowel |
+| `cad/step/` | STEP exports of all 28 printed parts, taken from the current Fusion assembly. Kit parts and bought hardware are not included. |
 | `drawings/` | Assembly drawing and rear axle drawing |
 | `docs/` | Bill of materials |
 | `media/` | Renders and animations used above |

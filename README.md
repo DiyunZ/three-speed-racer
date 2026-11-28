@@ -31,6 +31,15 @@ Three rules shaped the design:
 - Kit parts cannot be modified, and the car must start every event in the same gear.
 - Impact protection cannot be a foam block. Printed TPU is limited to 50 cm³ in total and to a cushion 10 mm thick.
 
+## Driving
+
+<p>
+<img src="media/ramp-climb.gif" width="34%" alt="The car climbing a wooden ramp with a black test weight standing on its roof">
+<img src="media/floor-run.gif" width="24%" alt="The car running across a concrete shop floor">
+</p>
+
+Two tests from late October, before the final side plates and the impact cap were fitted. On the left the car climbs the course ramp with the 1 kg weight on its roof. On the right it runs across the shop floor.
+
 ## Design
 
 ### Gearbox: constant mesh, three speeds and reverse

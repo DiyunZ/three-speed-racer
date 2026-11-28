@@ -1,0 +1,76 @@
+ME 371 Group 17: Bill of Materials,,,,,,,,,
+"Robot Heptathlon, Fall 2026. Revised November 23, 2026.",,,,,,,,,
+PLA printing,,0.03,"$ per g, personal printer",,,,,,
+TPU printing,,0.05,"$ per g, Jackson Innovation Studio",,,,,,
+Item,Description,Part no. / spec,Material / finish,Qty,Est. mass each (g),Est. line mass (g),Unit cost ($),Line cost ($),Source
+"3D-printed parts, PLA",,,,,,,,,
+1,"Input cluster, left (13T + 47T)",P01,Violet PLA,1,10.706,10.706,0.32,0.32,Personal printer
+2,"Input cluster, right (29T + 17T)",P02,Violet PLA,1,7.769,7.769,0.23,0.23,Personal printer
+3,"Driven gear G1, 52T",P03,Violet PLA,1,11.891,11.891,0.36,0.36,Personal printer
+4,"Driven gear G2, 36T",P04,Red PLA,1,6.487,6.487,0.19,0.19,Personal printer
+5,"Driven gear G3, 18T",P05,Violet PLA,1,1.709,1.709,0.05,0.05,Personal printer
+6,"Driven gear GR, 41T",P06,Violet PLA,1,7.713,7.713,0.23,0.23,Personal printer
+7,"Reverse idler, 17T",P07,Violet PLA,1,1.424,1.424,0.04,0.04,Personal printer
+8,Dog clutch sleeve,P08,Violet PLA,2,2.07,4.14,0.06,0.12,Personal printer
+9,Hex carrier A,P09,Violet PLA,1,1.541,1.541,0.05,0.05,Personal printer
+10,Hex carrier B,P10,Violet PLA,1,1.266,1.266,0.04,0.04,Personal printer
+11,Axle spacer,P11,Violet PLA,1,0.752,0.752,0.02,0.02,Personal printer
+12,Shift cam disc,P12,Black PLA,1,8.716,8.716,0.26,0.26,Personal printer
+13,Shift fork A,P13,White PLA,1,2.632,2.632,0.08,0.08,Personal printer
+14,Shift fork B,P14,White PLA,1,2.652,2.652,0.08,0.08,Personal printer
+15,Servo bridge,P15,Violet PLA,1,16.566,16.566,0.50,0.50,Personal printer
+16,Middle plate,P18,Violet PLA,1,5.959,5.959,0.18,0.18,Personal printer
+17,Floor plate,P19,Violet PLA,1,12.073,12.073,0.36,0.36,Personal printer
+18,Electronics deck,P20,Violet PLA,1,13.627,13.627,0.41,0.41,Personal printer
+19,Nose cap,P23,Violet PLA,1,10.074,10.074,0.30,0.30,Personal printer
+20,"Side plate, left",T16,Red PLA,1,34.58,34.58,1.04,1.04,Personal printer
+21,"Side plate, right",T17,Red PLA,1,34.58,34.58,1.04,1.04,Personal printer
+22,Top deck with electronics and servo openings,T21,Violet PLA,1,40.076,40.076,1.20,1.20,"Personal printer, CAD estimate"
+23,Impact pad holder,Impact Pad Holder,Orange PLA,1,18.14,18.14,0.54,0.54,Personal printer
+24,"Strike cap, 80 mm dia.",T32,Red PLA,1,26.12,26.12,0.78,0.78,Personal printer
+25,"Cap dowel, 5 mm dia. x 5 mm",T37,Black PLA,2,0.12,0.24,0.00,0.01,Fusion assembly
+26,"Printed rear axle, 1/4 in hex (CAD length 118.1 mm)",M01,PLA,1,4.564,4.564,0.14,0.14,Personal printer
+"Subtotal, PLA",,,,,,285.997,,8.58,
+"3D-printed parts, TPU",,,,,,,,,
+27,"Black impact pad, Ø78 × 9.5 mm, side-open S ribs",B01 TPU Impact Pad,Bambu TPU for AMS,1,7.907,7.907,0.40,0.40,"Jackson Innovation Studio, CAD mass"
+28,"Black front wheel, Ø30 × 8 mm",P24 Sharingon Wheel,Bambu TPU for AMS,2,4.368,8.736,0.22,0.44,"Team build record, two P24 wheels"
+"Subtotal, TPU",,,,,,16.643,,0.83,
+Metal screws and nuts,,,,,,,,,
+29,"Nose ears (2), deck lugs (2), UNO (4), L298N (4)","M3 × 6, button head",Metal,12,,,0.17,2.00,"JIS Fall 2026, item 106"
+30,"Bridge sides (4), deck to bridge (2), pad holder (4)","M3 × 10, socket head",Metal,10,,,0.10,1.00,"JIS Fall 2026, item 53"
+31,Reverse idler screw,H03 / M3 × 16,Metal,1,,,0.17,0.17,"JIS Fall 2026, item 108"
+32,"Front roller axle screw, thread-forming",T36 / M3 × 20,Metal,2,,,0.17,0.33,"JIS #109, same-size machine screw price"
+33,Motor mounting screw,H06 / M3 × 25,Metal,2,,,0.20,0.40,"JIS Fall 2026, item 110"
+34,Motor mounting nut,H06 / M3 hex nut,Metal,2,,,0.03,0.05,"JIS Fall 2026, item 112"
+35,Reverse idler locknut,H03 / M3 locknut,Metal,1,,,0.05,0.05,"JIS Fall 2026, item 113"
+"Subtotal, metal screws and nuts",,,,,,,,4.00,
+Other purchased parts,,,,,,,,,
+36,"Flanged ball bearing F686ZZ, 6 x 13 x 5 mm (rear axle)",F686ZZ,,2,,,4.38,8.76,Personal purchase
+37,"Ball bearing 683ZZ, 3 x 7 x 3 mm (front wheels)",683ZZ,,4,,,0.43,1.72,"Team purchase, 683ZZ"
+38,Rear wheel with orange hub and peach tire,Rear wheel,,2,,,1.50,3.00,Personal purchase
+39,"Fork rail, 3 mm dia. x 41 mm, cut from a 305 mm rod",$6 per 10 rods; 1 rod = 3 cars,,2,,,0.10,0.20,Personal purchase
+40,"Dowel pin, 3 mm dia. x 14 mm (cluster pivots, cam followers)",$6.79 per 100,,4,,,0.07,0.27,Personal purchase
+41,Double wire connector (replaces the power switch),$6.99 per 100,,1,,,0.07,0.07,Personal purchase
+42,Wire ferrule,$6.59 per 2120,,4,,,0.00,0.01,Personal purchase
+"Subtotal, other purchased parts",,,,,,,,14.03,
+TOTAL EVENT COST,,,,,,,,27.44,
+Kit parts,,,,,,,,,
+43,TT gearmotor,Adafruit 3777,,1,,,0.00,0.00,Course kit
+44,Arduino UNO,,,1,,,0.00,0.00,Course kit
+45,Sensor shield,,,1,,,0.00,0.00,Course kit
+46,L298N motor driver,,,1,,,0.00,0.00,Course kit
+47,SG90 servo with two tab screws,,,1,,,0.00,0.00,Course kit
+48,IR receiver and remote,,,1,,,0.00,0.00,Course kit
+49,AA Ni-MH cell,,,6,,,0.00,0.00,Course kit
+50,6 x AA battery holder,,,1,,,0.00,0.00,Course kit
+51,Jumper wires,,,1,,,0.00,0.00,Course kit
+Bullet Bill theme parts,,,,,,,,,
+52,Shell body,ROCKET,Black PLA,1,360.05,360.05,10.80,10.80,"PLA slice estimate, 25% grid"
+53,Nose,ROCKET HEAD,Black PLA,1,179.09,179.09,5.37,5.37,"PLA slice estimate, 25% grid"
+54,Shell support,ROCKET SUPPORT,Black PLA,1,26.59,26.59,0.80,0.80,"PLA slice estimate, 25% grid"
+55,Left arm and glove,Bullet Bill - Arm L,White PLA,1,49.35,49.35,1.48,1.48,"PLA slice estimate, 25% grid"
+56,Right arm and glove,Bullet Bill - Arm R,White PLA,1,49.35,49.35,1.48,1.48,"PLA slice estimate, 25% grid"
+57,Shoulder socket,Bullet Bill - Shoulder Socket,Gray PLA,2,10.54,21.08,0.32,0.63,"PLA slice estimate, 25% grid"
+Estimated theme filament,,,,,,685.51,,20.57,
+58,Screw securing arm to shoulder socket,"M3 × 10, socket head",Metal,4,,,0.10,0.40,"JIS #53, two per shoulder"
+59,Hook-and-loop pair securing shoulder socket to shell,Ø38 mm,,2,,,,,"Team stock, one pair per shoulder"

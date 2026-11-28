@@ -1,0 +1,299 @@
+<title>Shift Cam Workbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>{CSS}</style>
+<div class="wrap">
+<header class="tb">
+  <div class="tb-main">
+    <div class="eyebrow">G17 Racer · part P12 · hand calculation + drawing sheets</div>
+    <h1>Shift Cam Workbook</h1>
+    <p>两部分。第一部分只用计算器，把换挡表一步步变成槽中心线上每个点的半径和坐标，并做五项校核；第二部分照着图在 Fusion 里把这些点画成零件。所有数字和 <span class="mono">Parts / P12 Shift cam disc</span>（Rev F）一致：原点在舵机轴心，X 向右、Y 向上，单位 mm。</p>
+  </div>
+  <div class="tb-cells">
+    <div class="tb-cell"><span>Disc</span><b>Ø54 × 4</b></div>
+    <div class="tb-cell"><span>Base radius · stroke</span><b>R18 · ±4</b></div>
+    <div class="tb-cell"><span>Slot · pin</span><b>3.5 wide · Ø3</b></div>
+    <div class="tb-cell"><span>Detents</span><b>15° · 65° · 115° · 165°</b></div>
+    <div class="tb-cell"><span>One movement</span><b>28°, blend ¼</b></div>
+    <div class="tb-cell"><span>Max pressure angle</span><b>{A14}°</b></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Contents">
+  <a href="#c1">1 Requirements</a><a href="#c2">2 Cam type</a><a href="#c3">3 Timing</a><a href="#c4">4 Motion law</a><a href="#c5">5 Displacement diagram</a><a href="#c6">6 Coordinates</a><a href="#c7">7 Worked examples</a><a href="#c8">8 Calculator</a><a href="#c9">9 Checks</a>
+  <a href="#d1">Draw 1 Circles</a><a href="#d2">Draw 2 Arcs</a><a href="#d3">Draw 3 Splines</a><a href="#d4">Draw 4 Walls</a><a href="#d5">Draw 5 Slot B</a><a href="#d6">Draw 6 Solid</a><a href="#d7">P12 in Fusion</a>
+</nav>
+
+<h2 class="part">Part 1 · 纯手算</h2>
+
+<section id="c1">
+  <div class="sheet">1 · What the cam has to do</div>
+  <p>凸轮只做一件事：舵机停在某个挡位角时，两个滑套 A、B 各自停在指定位置。位移 s 以远离凸轮轴心为正；爪高 3 mm 加 1 mm 空挡间隙，所以行程 h = 4 mm。</p>
+  <div class="tw"><table><thead><tr><th>gear</th><th class="num">cam angle θ</th><th class="num">s<sub>A</sub> mm</th><th class="num">s<sub>B</sub> mm</th><th class="num">r<sub>A</sub></th><th class="num">r<sub>B</sub></th><th>engaged by</th></tr></thead><tbody>{GEARS}</tbody></table></div>
+  <p>规律：任何挡位只有一个滑套离开中位；相邻两挡之间总是一个滑套退回中位、另一个滑套离开中位。所以每个 50° 里要安排两个动作。</p>
+</section>
+
+<section id="c2">
+  <div class="sheet">2 · Cam type and base radius</div>
+  <div class="cols">
+    <div><p>随动销压在拨叉上，拨叉只能沿导轨平移，销心的运动直线正好穿过凸轮轴心：这是<b>对心直动从动件盘形凸轮</b>。它的数学最简单，销心到轴心的距离就是基圆半径加位移：</p>
+      <div class="formula">r(θ) = R<sub>0</sub> + s(θ)        R<sub>0</sub> = 18 mm</div></div>
+    <div><p>R<sub>0</sub> = 18 是被三个条件夹出来的：</p>
+      <ul class="tight"><li>里侧：最小极径 18 − 4 = 14，槽内壁在 14 − 1.75 = 12.25，离中心 Ø18 让位坑还剩 3.25 mm。</li>
+      <li>外侧：最大极径 22，槽外壁在 23.75，离 Ø54 盘边也剩 3.25 mm。</li>
+      <li>压力角和曲率（第 9 节）：R<sub>0</sub> 越大槽越平缓，18 时两项都过关。</li></ul></div>
+  </div>
+</section>
+
+<section id="c3">
+  <div class="sheet">3 · Timing inside one 50° step</div>
+  <p>令 Δ = θ − 上一个挡位角。50° 里要排下两个动作，而且必须<b>先退后进</b>，否则两个挡同时咬合，变速箱锁死。</p>
+  <div class="figmax">{F_TIMING}</div>
+  <div class="cols">
+    <div><ul class="tight">
+        <li>每个动作占 β = 28°。</li>
+        <li>要退的滑套：Δ = 3° … 31°；要进的滑套：Δ = 19° … 47°。</li>
+        <li>挡位角两侧各留 3° 不动，舵机停得不太准也不会带动滑套。</li>
+        <li>两个动作重叠 12°，但爪要走过 1 mm 间隙才咬合；第 9 节算出中间有 {NW}° 两边都不咬合。</li>
+        <li>槽在 θ = 10° 和 170° 收尾，比第一个和最后一个挡位各多 5°，销子到位时不会顶到槽端。</li>
+      </ul></div>
+    <div><p>把三个 50° 各加上这些数，就得到全部分界角：</p>
+      <div class="tw"><table><thead><tr><th>step</th><th>leaving</th><th class="num">θ window</th><th>arriving</th><th class="num">θ window</th></tr></thead><tbody>{STEPS}</tbody></table></div></div>
+  </div>
+</section>
+
+<section id="c4">
+  <div class="sheet">4 · Motion law</div>
+  <p>在一个 28° 的动作里令 u = (Δ − 起始 Δ) / 28，u 从 0 到 1，位移比例 f(u) 也从 0 到 1。用<b>梯形速度规律</b>：前 ¼ 匀加速，中间 ½ 匀速，后 ¼ 匀减速（b = ¼）。</p>
+  <div class="step">{F_LAW}
+    <div class="how"><div class="tw"><table><thead><tr><th class="num">u</th><th class="num">f(u)</th><th class="num">4·f mm</th><th>phase</th></tr></thead><tbody>{LAW}</tbody></table></div></div>
+  </div>
+  <div class="cols">
+    <div><ol class="tight">
+        <li>速度图是梯形，高 v<sub>m</sub>、上底 1 − 2b、下底 1。面积等于总位移 1：v<sub>m</sub>(1 − b) = 1，所以 v<sub>m</sub> = 1 / 0.75 = 4/3。</li>
+        <li>加速段速度 v = v<sub>m</sub>u / b，积分得 f = v<sub>m</sub>u² / 2b = (8/3)u²；段末 f(¼) = 1/6。</li>
+        <li>匀速段是直线：f = 1/6 + (4/3)(u − ¼)。</li>
+        <li>减速段与加速段对称：f = 1 − (8/3)(1 − u)²。</li>
+      </ol></div>
+    <div><div class="formula">f(u) = (8/3)·u²                  0 ≤ u ≤ ¼
+     = 1/6 + (4/3)·(u − ¼)     ¼ ≤ u ≤ ¾
+     = 1 − (8/3)·(1 − u)²       ¾ ≤ u ≤ 1</div>
+      <p>为什么不用更常见的摆线或抛物线规律？它们的最大速度是 v<sub>m</sub> = 2，槽最陡处的斜率是这里的 1.5 倍，压力角会到 50° 左右。舵机转得慢、零件轻，加速度大一点没有代价，所以选最大速度低的梯形规律。</p></div>
+  </div>
+</section>
+
+<section id="c5">
+  <div class="sheet">5 · Displacement diagram</div>
+  <p>把第 3、4 节合起来：s = s<sub>0</sub> + (s<sub>1</sub> − s<sub>0</sub>)·f(u)，其余角度 s 不变。这张图是凸轮设计的核心，后面的槽形只是把它卷到圆盘上。把鼠标移到图上读数。</p>
+  <div class="legend"><span><i style="border-color:var(--sA)"></i>sleeve A</span><span><i style="border-color:var(--sB)"></i>sleeve B</span><span>dashed: detents</span></div>
+  {F_DISP}
+</section>
+
+<section id="c6">
+  <div class="sheet">6 · From displacement to coordinates</div>
+  <div class="cols">
+    <div><p>凸轮逆时针转过 θ 时，站在凸轮上看，销子相当于<b>顺时针</b>转过了 θ。所以把凸轮固定不动，让销子的导路线从起始方向顺时针转 θ，在这条线上量出 r，就是槽中心线上的一点。这就是教科书里的<b>反转法</b>。</p>
+      <p>销 A 在轴心的 +Y 一侧（车的左侧），起始方向是 +Y；销 B 在 −Y 一侧，起始方向是 −Y。</p></div>
+    <div><div class="formula">slot A:   x =  r·sin θ      y =  r·cos θ
+slot B:   x = −r·sin θ      y = −r·cos θ
+r = 18 + s(θ)</div>
+      <p>注意 B 槽不是 A 槽的镜像：两个滑套一个先退、一个后进，两条槽的分界角不同。</p></div>
+  </div>
+</section>
+
+<section id="c7">
+  <div class="sheet">7 · Worked examples</div>
+  <div class="cols">
+    <div><h3>A 槽，θ = 41°（匀加速段末端）</h3>
+      <div class="formula">{EX1}</div></div>
+    <div><h3>B 槽，θ = 131°（匀速段）</h3>
+      <div class="formula">{EX2}</div></div>
+    <div><h3>B 槽，θ = 143°（匀减速段）</h3>
+      <div class="formula">{EX3}</div></div>
+  </div>
+</section>
+
+<section id="c8">
+  <div class="sheet">8 · Check your arithmetic</div>
+  <p>自己算一个角度，再拖到同一个 θ 对一下中间量。</p>
+  <div class="calc">
+    <div class="ctl"><label for="th-range">cam angle θ</label><input type="range" id="th-range" min="10" max="170" step="0.5" value="41"><input type="number" id="th-num" min="10" max="170" step="0.5" value="41" aria-label="cam angle in degrees"></div>
+    <div class="tw"><table><thead><tr><th>quantity</th><th class="num">slot A</th><th class="num">slot B</th></tr></thead><tbody id="calc-body"></tbody></table></div>
+  </div>
+</section>
+
+<section id="c9">
+  <div class="sheet">9 · Five checks</div>
+  <div class="cols">
+    <div><h3>① 不能同时挂两个挡</h3>
+      <p>爪在 |s| &gt; 1 mm 时才咬合。要退的滑套退到 |s| = 1 对应 f = 0.75，要进的滑套走到 1 mm 对应 f = 0.25，都落在匀速段：</p>
+      <div class="formula">f = 0.75:  u = ¼ + (0.75 − 1/6)/(4/3) = 0.6875
+           Δ = 3 + 28·0.6875  = <b>{N0}°</b>
+f = 0.25:  u = ¼ + (0.25 − 1/6)/(4/3) = 0.3125
+           Δ = 19 + 28·0.3125 = <b>{N1}°</b></div>
+      <p>先脱开、后咬合，中间 {NW}° 两个挡都不咬合。</p></div>
+    <div><h3>② 压力角</h3>
+      <p>槽壁对销的推力沿槽壁法线，它和销运动方向（径向）的夹角就是压力角：tan α = (dr/dθ) / r，θ 用弧度。斜率最大在匀速段，半径最小在 R14 一侧刚进匀速段的地方：</p>
+      <div class="formula">dr/dθ = h·v<sub>m</sub>/β = 4·(4/3)/0.4887 = <b>{RP} mm/rad</b>
+r     = 14 + 4·(1/6)          = 14.667
+tan α = {RP}/14.667  →  α = <b>{A14}°</b>
+R18 ↔ R22:  r = 18.667  →  α = {A18}°</div>
+      <p>轻载直动从动件一般取 α ≤ 40°；再大，侧向力会把拨叉别在导轨上。</p></div>
+    <div><h3>③ 舵机扭矩</h3>
+      <p>用虚功：T·dθ = F·ds，所以 T = F·(ds/dθ)。推动滑套和拨叉的力 F 取 2 N（估计值，装好后要实测）：</p>
+      <div class="formula">T = 2 N × {RP} mm/rad = <b>{TQ} N·mm</b> ≈ 0.02 N·m
+SG90 stall ≈ 0.18 N·m  →  about 8× before friction</div></div>
+    <div><h3>④ 曲率：槽壁会不会出尖角</h3>
+      <p>槽壁是中心线沿法线偏移 1.75 mm 得到的。中心线某处的曲率半径 ρ 如果小于 1.75，朝曲率中心那一侧的槽壁就会自交，只能得到一个尖角。极坐标曲线的曲率半径：</p>
+      <div class="formula">ρ = (r² + r′²)^1.5 / |r² + 2r′² − r·r″|
+r″ = ± h·(v<sub>m</sub>/b)/β² = ± 4·5.333/0.2388 = <b>{RPP}</b> mm/rad²
+at a junction r′ = 0:   ρ = r² / |r ∓ r″|
+R14:        196/({RPP} − 14) = <b>{RHO14}</b>
+R18 inner:  324/({RPP} + 18) = {RHO18I}
+R18 outer:  324/({RPP} − 18) = {RHO18O}
+R22:        484/({RPP} + 22) = {RHO22}</div>
+      <p>最小 {RHO14} mm &gt; 1.75，槽壁最小圆角 {WALLR} mm，比 0.4 mm 的喷嘴宽，能打印出来。</p></div>
+    <div><h3>⑤ 槽宽要沿法线量</h3>
+      <p>槽壁不是“半径加减 1.75”。在斜率大的地方，如果只沿径向加减 1.75，法向的槽宽只剩 3.5·cos α = 3.5·cos {A14}° = {NARROW} mm，比 Ø3 的销还窄，会卡死。所以画图时必须用 <span class="cmd">Offset</span>（沿法线偏移），不能画同心的缩放曲线。</p></div>
+  </div>
+  <div class="note"><b>这几项校核改过设计。</b>Rev E8 的规律是每个动作 24°、加减速各占 15%。按上面的公式算，它的压力角 {OA}° 合格，但 R14 处 ρ = {ORHO14} mm、R18 内侧 ρ = {ORHO18} mm，都不大于 1.65，槽壁在这些位置是尖角。Rev E9 改成 28°、25% 之后 ρ<sub>min</sub> = {RHO14} mm，压力角反而降到 {A14}°，代价是挡位角两侧的停歇从 4° 减到 3°。同一次检查还发现两条槽的端头在盘顶部只隔 0.46 mm，把槽尾从 9° 收到 5° 后是 2.95 mm；Rev F 把槽加宽到 3.5 后是 2.75 mm。</div>
+  <div class="tw"><table><thead><tr><th>law</th><th class="num">β</th><th class="num">b</th><th class="num">α max</th><th class="num">ρ min</th><th class="num">wall radius</th><th class="num">neutral window</th><th class="num">dwell at detent</th><th class="num">wall between slot ends</th></tr></thead><tbody>
+    <tr class="bad"><td>Rev E8</td><td class="num">24°</td><td class="num">0.15</td><td class="num">{OA}°</td><td class="num">{ORHO14}</td><td class="num">cusp</td><td class="num">7.8°</td><td class="num">±4°</td><td class="num">0.46</td></tr>
+    <tr><td>Rev E9 / F (this sheet, slot 3.5)</td><td class="num">28°</td><td class="num">0.25</td><td class="num">{A14}°</td><td class="num">{RHO14}</td><td class="num">{WALLR}</td><td class="num">{NW}°</td><td class="num">±3°</td><td class="num">2.75</td></tr></tbody></table></div>
+</section>
+
+<h2 class="part">Part 2 · 在 Fusion 里画</h2>
+<p>思路和手工作图完全一样：同心圆给出半径，射线给出角度，交点就是槽中心线上的点；停歇段是圆弧，过渡段是过 5 个点的样条；最后沿法线偏移出槽壁。草图里不需要输入任何 x、y 坐标，表里的坐标只用来核对。</p>
+
+<section id="d1">
+  <div class="sheet">Draw 1 · construction circles</div>
+  <div class="step">{C1}
+    <div class="how"><h3>外形和 9 个构造圆</h3>
+      <ol>
+        <li>新建零件，<span class="cmd">Create Sketch</span> 选 XY 平面。</li>
+        <li><span class="cmd">Center Diameter Circle</span>（C）以原点为圆心画 Ø54，这是盘的外形。</li>
+        <li>再画 9 个同心圆，直径框里可以直接输入算式：<span class="mono">2*14</span> · <span class="mono">2*14.667</span> · <span class="mono">2*16</span> · <span class="mono">2*17.333</span> · <span class="mono">2*18</span> · <span class="mono">2*18.667</span> · <span class="mono">2*20</span> · <span class="mono">2*21.333</span> · <span class="mono">2*22</span>。全选后按 <span class="cmd">X</span> 变成构造线。</li>
+        <li>从原点向上、向下各画一条竖直构造线，作为量角度的零线。</li>
+      </ol>
+      <p>R14、R18、R22 是三个停歇半径；另外六个来自第 4 节：过渡段的 ¼、½、¾ 处半径变化 0.667、2.000、3.333 mm。</p>
+    </div>
+  </div>
+</section>
+
+<section id="d2">
+  <div class="sheet">Draw 2 · slot A, rays and dwell arcs</div>
+  <div class="step">{C2}
+    <div class="how"><h3>A 槽：8 条分界射线，4 段停歇圆弧</h3>
+      <ol>
+        <li><span class="cmd">Line</span>（L）从原点画射线，<b>终点点在对应的构造圆上</b>（出现重合约束），再用 <span class="cmd">Sketch Dimension</span>（D）标它和向上零线的夹角。8 条射线都在右半边，画完按 <span class="cmd">X</span> 变构造线。</li>
+        <li><span class="cmd">Center Point Arc</span>：圆心选原点，起点、终点选相邻两条射线的端点，画出 4 段圆弧。</li>
+      </ol>
+      <div class="tw"><table><thead><tr><th class="num">θ range</th><th class="num">radius</th><th>what</th></tr></thead><tbody>{SEG_A}</tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="d3">
+  <div class="sheet">Draw 3 · slot A, transition splines</div>
+  <div class="step">{C3}
+    <div class="how"><h3>A 槽：3 段过渡，每段 5 个点</h3>
+      <ol>
+        <li>每段过渡 28°，每隔 7° 一条射线。中间三条的终点分别点在三个中间构造圆上（R18↔R22 之间用 R18.667 / R20 / R21.333，R18↔R14 之间用 R17.333 / R16 / R14.667），同样标角度。</li>
+        <li><span class="cmd">Fit Point Spline</span> 依次点过 5 个射线端点（第一个和最后一个就是圆弧的端点）。</li>
+        <li>给样条两端和相邻圆弧各加一个 <span class="cmd">Tangent</span> 约束。</li>
+      </ol>
+      <div class="tw"><table><thead><tr><th class="num">seg</th><th class="num">θ</th><th class="num">r</th><th class="num">x</th><th class="num">y</th><th>point</th></tr></thead><tbody>{PT_A}</tbody></table></div>
+      <p>5 个点够不够？在 Fusion 里实测：这样画出的样条和理论曲线最大相差 0.03 mm。</p>
+    </div>
+  </div>
+</section>
+
+<section id="d4">
+  <div class="sheet">Draw 4 · slot A, walls</div>
+  <div class="step">{C4}
+    <div class="how"><h3>A 槽：偏移出 3.5 宽的槽</h3>
+      <ol>
+        <li>确认 7 段线首尾相连。全选这条中心线，按 <span class="cmd">X</span> 变成构造线。</li>
+        <li><span class="cmd">Offset</span>（O）选这条链，距离 1.75，得到一侧槽壁；再做一次，方向取反。</li>
+        <li>两头各用 <span class="cmd">3-Point Arc</span> 把两条槽壁连起来，就是半径 1.75 的半圆。</li>
+        <li>用 <span class="cmd">Inspect → Measure</span> 在几个地方量槽宽，处处都应该是 3.5。Ø3 的销每侧 0.25 间隙；FDM 打出来的槽通常窄 0.1–0.2，实际每侧约 0.15。</li>
+      </ol>
+      <p>图里的细圆是销在各个位置的轮廓：槽壁就是这一串圆的包络线，这正是第 9 节第 ⑤ 条的几何意义。</p>
+    </div>
+  </div>
+</section>
+
+<section id="d5">
+  <div class="sheet">Draw 5 · slot B</div>
+  <div class="step">{C5}
+    <div class="how"><h3>B 槽：同样的做法，角度从向下的零线顺时针量</h3>
+      <div class="tw"><table><thead><tr><th class="num">θ range</th><th class="num">radius</th><th>what</th></tr></thead><tbody>{SEG_B}</tbody></table></div>
+      <div class="tw"><table><thead><tr><th class="num">seg</th><th class="num">θ</th><th class="num">r</th><th class="num">x</th><th class="num">y</th><th>point</th></tr></thead><tbody>{PT_B}</tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="d6">
+  <div class="sheet">Draw 6 · the solid</div>
+  <div class="step">{C6}
+    <div class="how"><h3>拉伸、切槽、打孔</h3>
+      <ol>
+        <li>同一张草图里再画中心孔 Ø7.6。<span class="cmd">Finish Sketch</span>，<span class="cmd">Extrude</span>（E）选盘面区域（不要选两条槽和中心孔），拉伸 4 mm。</li>
+        <li>在盘的底面建草图画 Ø18，<span class="cmd">Extrude</span> 切 1.5 深，给舵机顶部的凸起让位。</li>
+        <li>在顶面建草图，X 轴上 ±8.5 处画两个 Ø1.0，切 3 mm 深（会通到底面的让位槽）：舵机摇臂的臂孔只有 Ø1.2，所以用两颗 M1.2 × 4 自攻螺钉把摇臂拧在盘顶面上。</li>
+        <li>核对：图里的 R、1、2、3 是各挡位时销心的位置，A 槽应为 R18、R22、R18、R14，B 槽应为 R22、R18、R14、R18；盘顶部两个槽端之间的壁厚 2.75 mm。</li>
+      </ol>
+      <div class="note">装进总装时，盘要绕轴心逆时针转到当前挡位角（总装的初始位置是 2 挡，115°）；销 A 在轴心的 +Y 一侧，销 B 在 −Y 一侧。</div>
+    </div>
+  </div>
+</section>
+
+<section id="d7">
+  <div class="sheet">Reference · the same construction inside P12</div>
+  <div class="step">
+    <figure class="shot"><img src="img/cam_p12_sketches.jpg" alt="Top view of the P12 sketches in Fusion: construction circles and rays in green, the dashed centre line, the outer wall as an offset curve and the inner wall as a spline with many fit points" width="1100" height="1100" loading="lazy"><figcaption>P12 in Fusion with sketches <span class="mono">slot A</span> and <span class="mono">slot B</span> switched on: construction circles and rays, the dashed centre line, and the two walls.</figcaption></figure>
+    <div class="how"><h3>零件文件里就是这套画法，只有内槽壁不同</h3>
+      <p>打开 <span class="mono">G17 Car / Parts / P12 Shift cam disc</span>，编辑草图 <span class="mono">slot A</span>，能看到和上面完全一样的构造圆、射线、圆弧和五点样条；外槽壁就是对中心线做的 Offset。</p>
+      <p>内槽壁（图中带一串黑点的那条）是脚本沿同一条曲线的法线偏移 1.75、每 3° 取一个点连成的<b>一整条样条</b>。原因只和 Fusion 有关：内槽壁如果由“样条面 + 圆弧面”拼成，拖动凸轮时接触求解器会在销子快走到圆弧面的地方卡住；换成一整张面后，R–1–2–3 全程、正反两个方向、0.25°–2° 各种步长都顺畅（在临时测试文件和总装里都逐度测过）。</p>
+      <p>两种槽壁的形状相差不到 0.05 mm，打印出来没有区别。你手画时两侧都用 Offset 就行；只有想把手画的盘换进总装、并且用鼠标拖动凸轮时，才需要把内槽壁也换成一条样条。</p>
+    </div>
+  </div>
+</section>
+
+<footer>数字由 design/src/camguide.py 生成，与 Fusion 建模脚本 design/fusion/g17build.py 用同一条位移曲线；压力角和最小曲率半径另用数值微分复核过。图中标注为英文，可直接用于课程幻灯片。</footer>
+</div>
+<script>
+(function(){
+  var TH={R:15,'1':65,'2':115,'3':165}, ORDER=['R','1','2','3'], TARGET={A:{R:0,'1':4,'2':0,'3':-4},B:{R:4,'1':0,'2':-4,'3':0}};
+  var B=0.25, BETA=28, LEAVE=3, ARRIVE=19, R0=18;
+  function blend(u){ if(u<=0) return 0; if(u>=1) return 1; var vm=1/(1-B); if(u<B) return .5*vm/B*u*u; if(u>1-B) return 1-.5*vm/B*(1-u)*(1-u); return .5*vm*B+vm*(u-B); }
+  function fmtS(v){ return v===0?'0':(v>0?'+'+v:'−'+Math.abs(v)); }
+  function n(v,d){ return (v<0?'−':'')+Math.abs(v).toFixed(d); }
+  function detail(sl, th){
+    var t=Math.max(15,Math.min(165,th)), i=t>=115?2:(t>=65?1:0), a=ORDER[i], b=ORDER[i+1], D=t-TH[a], sa=TARGET[sl][a], sb=TARGET[sl][b];
+    var leaving=Math.abs(sa)>Math.abs(sb), start=leaving?LEAVE:ARRIVE, u=(D-start)/BETA, f=blend(u), s=sa+(sb-sa)*f;
+    var phase=(u<=0||u>=1)?'dwell':(u<B?'accelerating':(u>1-B?'decelerating':'constant velocity'));
+    var r=R0+s, k=sl==='A'?1:-1, rad=th*Math.PI/180;
+    return {step:a+' → '+b, D:D, role:(leaving?'leaving, ':'arriving, ')+fmtS(sa)+' → '+fmtS(sb), u:Math.max(0,Math.min(1,u)), f:f, s:s, r:r, x:k*r*Math.sin(rad), y:k*r*Math.cos(rad), phase:phase};
+  }
+  var body=document.getElementById('calc-body'), rng=document.getElementById('th-range'), num=document.getElementById('th-num');
+  function render(th){
+    var A=detail('A',th), Bd=detail('B',th);
+    var rows=[['step', A.step, Bd.step], ['Δ = θ − previous detent', n(A.D,1)+'°', n(Bd.D,1)+'°'], ['this sleeve is', A.role, Bd.role], ['u (clamped to 0…1)', n(A.u,4), n(Bd.u,4)], ['phase', A.phase, Bd.phase],
+              ['f(u)', n(A.f,4), n(Bd.f,4)], ['s, mm', n(A.s,3), n(Bd.s,3)], ['r = 18 + s', n(A.r,3), n(Bd.r,3)], ['x', n(A.x,2), n(Bd.x,2)], ['y', n(A.y,2), n(Bd.y,2)]];
+    body.innerHTML=rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td><td class="num">'+r[2]+'</td></tr>'; }).join('');
+  }
+  function setTheta(v){ v=Math.max(10,Math.min(170,+v||10)); rng.value=v; num.value=v; render(v); }
+  rng.addEventListener('input', function(){ setTheta(rng.value); }); num.addEventListener('change', function(){ setTheta(num.value); });
+  setTheta(41);
+  var chart=document.getElementById('chart'), svg=chart.querySelector('svg'), hit=document.getElementById('hit'), tip=document.getElementById('tip'), g=document.getElementById('xh');
+  var X0={X0}, X1={X1}, YM={YM}, K=26, L=document.getElementById('xh-l'), MA=document.getElementById('xh-a'), MB=document.getElementById('xh-b');
+  function move(ev){
+    var bb=svg.getBoundingClientRect(), sx=1040/bb.width, px=(ev.clientX-bb.left)*sx, th=Math.max(10,Math.min(170,(px-X0)/(X1-X0)*180));
+    var A=detail('A',th), Bd=detail('B',th), x=X0+(X1-X0)*th/180;
+    g.setAttribute('visibility','visible'); L.setAttribute('x1',x); L.setAttribute('x2',x); MA.setAttribute('cx',x); MA.setAttribute('cy',YM-K*A.s); MB.setAttribute('cx',x); MB.setAttribute('cy',YM-K*Bd.s);
+    tip.hidden=false; tip.innerHTML='θ '+th.toFixed(1)+'°<br>A  s '+n(A.s,2)+'  r '+n(A.r,2)+'<br>B  s '+n(Bd.s,2)+'  r '+n(Bd.r,2);
+    var left=x/sx+12; if(left+160>svg.clientWidth) left=x/sx-170; tip.style.left=left+'px';
+  }
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', function(){ g.setAttribute('visibility','hidden'); tip.hidden=true; });
+})();
+</script>

@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion360",
+	"type":	"script",
+	"author":	"ME371 Group 17",
+	"description":	{
+		"":	"Involute spur gear with profile shift, backlash allowance and root fillet"
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}

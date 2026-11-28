@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion360",
+	"type":	"script",
+	"author":	"ME371 Group 17",
+	"description":	{
+		"":	"Shift the G17 Racer Assembly to R / 1 / 2 / 3 and spin the drivetrain"
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}

@@ -2,7 +2,7 @@
 
 *Written by Diyun Zheng, one of the four team members.*
 
-I led the design and CAD for our four-person team's 3D-printed RC car in ME 371 Mechanical Design II at UIUC, fall 2026. I designed the gearbox and most of the car, and helped print and assemble it. Daniel Cai designed the decorative shell. A single servo shifts among three forward gears and mechanical reverse.
+Our four-person team built this 3D-printed RC car for ME 371 Mechanical Design II at UIUC in fall 2026. I designed the gearbox and chassis and helped print and assemble the car. Daniel Cai designed the decorative shell. A single servo shifts among three forward gears and mechanical reverse.
 
 At the final demonstration on November 19, 2026, the car met all seven course goals. Materials outside the supplied kit cost $27.44 against a $35 budget.
 

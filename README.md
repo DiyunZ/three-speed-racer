@@ -1,6 +1,10 @@
 # Three-Speed Racer
 
-A 3D-printed RC car with a three-speed gearbox and a mechanical reverse, all shifted by one hobby servo. Built for the Robot Heptathlon, the semester project of ME 371 Mechanical Design II at the University of Illinois, fall 2026, by Group 17: Arthur Zhou, Daniel Cai, Diyun Zheng and Max Tomasella.
+*Written by Diyun Zheng, one of the four team members.*
+
+I led the design and CAD for our four-person team's 3D-printed RC car in ME 371 Mechanical Design II at UIUC, fall 2026. I designed the gearbox and most of the car, and helped print and assemble it. Daniel Cai designed the decorative shell. A single servo shifts among three forward gears and mechanical reverse.
+
+At the final demonstration on November 19, 2026, the car met all seven course goals. Materials outside the supplied kit cost $27.44 against a $35 budget.
 
 <p>
 <img src="media/photo-front.jpg" width="49%" alt="The finished car seen from the front left, with its red impact cap on the roof">
@@ -9,9 +13,9 @@ A 3D-printed RC car with a three-speed gearbox and a mechanical reverse, all shi
 
 The car as built, and the Fusion model it was printed from.
 
-## The brief
+## Competition goals
 
-The course supplies a kit: one TT gearmotor, one SG90 servo, an Arduino UNO with an L298N motor driver, an IR remote, two wheels and six AA cells. Each team designs the rest of the car around a customer of its choice and enters it in seven events worth 100 points. Our customer was a racing enthusiast, and the goals below are his.
+The course supplies a kit: one TT gearmotor, one SG90 servo, an Arduino UNO with an L298N motor driver, an IR remote, two wheels, and six AA cells. Each team designs the rest of the car around a customer of its choice and enters it in seven events worth 100 points. Our team designed the car for a racing enthusiast. The table lists the target for each event.
 
 | Event | Points | Test | Goal |
 |---|---|---|---|
@@ -31,14 +35,14 @@ Three rules shaped the design:
 - Kit parts cannot be modified, and the car must start every event in the same gear.
 - Impact protection cannot be a foam block. Printed TPU is limited to 50 cm³ in total and to a cushion 10 mm thick.
 
-## Driving
+## Driving tests before the final demo
 
 <p>
 <img src="media/ramp-climb.gif" width="34%" alt="The car climbing a wooden ramp with a black test weight standing on its roof">
 <img src="media/floor-run.gif" width="24%" alt="The car running across a concrete shop floor">
 </p>
 
-Two tests from late October, before the final side plates and the impact cap were fitted. On the left the car climbs the course ramp with the 1 kg weight on its roof. On the right it runs across the shop floor.
+Two tests from late October, before the final demo and before the final side plates and the impact cap were fitted. On the left, the car climbs the course ramp with the 1 kg weight on its roof. On the right, it runs across the shop floor.
 
 ## Design
 
@@ -53,7 +57,7 @@ Every gear pair stays in mesh, and a dog clutch picks which driven gear turns th
 | 3rd | 47 : 18 | 0.38 |
 | Reverse | 17 : 41 through a 17-tooth idler | 2.41 |
 
-The gears are module 1 with a 20° pressure angle. Each forward pair has a tooth sum of 65, so all three share one centre distance of 32.6 mm. The 13-tooth pinion is profile-shifted to avoid undercut.
+The gears are module 1 with a 20° pressure angle. Each forward pair has a tooth sum of 65, so all three share one center distance of 32.6 mm. The 13-tooth pinion is profile-shifted to avoid undercut.
 
 <p>
 <img src="media/photo-underside.jpg" width="36%" alt="Underside of the finished car showing the motor, both gear clusters, the driven gears on the rear axle and the two white shift forks">
@@ -77,11 +81,11 @@ The servo turns a flat cam disc with two slots. A pin on each shift fork rides i
 <img src="media/shift-cam-sketch.jpg" width="40%" alt="Fusion sketch of the two cam slots with their construction circles and rays">
 </p>
 
-Each slot centre line follows a trapezoidal-velocity law. Deriving the cam by hand exposed two defects in the first version: the centre line curved more tightly than the slot's half-width, which puts cusps in the walls, and the two slot ends were only 0.46 mm apart. The revised law gives a maximum pressure angle of 36.7°, a minimum radius of curvature of 2.60 mm and a 2.75 mm wall between the slot ends. The full derivation is in the [shift cam workbook](analysis/shift_cam/shift-cam-workbook.html) (download it and open it in a browser).
+Each slot centerline follows a trapezoidal-velocity law. Writing out the slot geometry by hand exposed two defects in the first version: the centerline curved more tightly than the slot's half-width, which puts cusps in the walls, and the two slot ends were only 0.46 mm apart. The revised law gives a maximum pressure angle of 36.7°, a minimum radius of curvature of 2.60 mm, and a 2.75 mm wall between the slot ends. The full derivation is in the [shift cam workbook](analysis/shift_cam/shift-cam-workbook.html) (download it and open it in a browser).
 
 ### Chassis
 
-Two 3 mm printed side plates carry everything. The floor, the decks, the motor plate and the servo bridge key into them with tabs and slots, so the screws only hold the plates closed. Each plate has a foot just ahead of the rear axle that sits a few millimetres above the ground. In the drop test the tyres compress until the feet touch, and the plates take the load instead of the axle.
+Two 3 mm printed side plates carry everything. The floor, the decks, the motor plate, and the servo bridge key into them with tabs and slots, so the screws only hold the plates closed. Each plate has a foot just ahead of the rear axle that sits a few millimeters above the ground. In the drop test, the tires compress until the feet touch, and the plates take the load instead of the axle.
 
 <p>
 <img src="media/layout-annotated.png" width="49%" alt="Annotated CAD layout of the car with one side plate removed">
@@ -92,14 +96,14 @@ These two views show the design as presented in September, before the impact str
 
 ### Impact structure
 
-A 3 kg mass falling 0.25 m arrives with 7.4 J. A spring-in-series model of the first design, a solid TPU pad on a ribbed deck, gave an impact factor near 190 for a 1 kg drop and a factor of safety of 0.36 in the deck. The pad was far stiffer than the deck under it, so it absorbed almost nothing. That result started a redesign of the whole load path.
+A 3 kg mass falling 0.25 m in the actual drop test arrives with 7.4 J. A spring-in-series model of the first design, a solid TPU pad on a ribbed deck, predicted an impact factor near 190 and a safety factor of 0.36 in the deck under a 1 kg drop. The pad was far stiffer than the deck under it, so it absorbed almost nothing. We replaced the solid pad with a ribbed pad and redesigned the side plates to carry the impact load.
 
-- **Side plates.** The window layout came from a 2-D topology optimisation of the plate under the drop load, and each revision was then checked with 3-D finite-element analysis.
+- **Side plates.** The window layout came from a 2-D topology optimization of the plate under the drop load, and each revision was then checked with 3-D finite-element analysis.
 - **Strike cap and TPU pad.** The weight lands on a PLA cap 80 mm across. Under it, a TPU pad 78 mm across and 9.5 mm thick crushes on S-shaped ribs that are open to the sides. The pad sits in a PLA holder screwed to the top deck.
 - **Front wheels.** The two front wheels are printed in TPU and run on ball bearings.
 
 <p>
-<img src="media/side-plate-topology.png" width="56%" alt="Topology optimisation result for the side plate next to the window layout that was built from it">
+<img src="media/side-plate-topology.png" width="56%" alt="Topology optimization result for the side plate next to the window layout that was built from it">
 <img src="media/side-plate-fea.jpg" width="42%" alt="Von Mises stress in the side plate under the drop load">
 </p>
 <p>
@@ -116,9 +120,9 @@ The three TPU parts add up to 13.2 cm³ of the 50 cm³ allowed.
 | [`analysis/drivetrain`](analysis/drivetrain) | Which ratios to cut, and what speed, ramp margin and tooth stress to expect. `calc.py` integrates the 8 m run with the motor's torque-speed line and reports ramp pull, agility cycle time and Lewis bending stress for each pair. `perf.py` searches the 2nd and 3rd gear tooth counts. Both run with plain Python 3. |
 | [`analysis/shift_cam`](analysis/shift_cam) | The cam law, pressure angle and curvature, written up as a workbook with drawing sheets. |
 | [`analysis/impact/hand_calc`](analysis/impact/hand_calc) | The spring-in-series impact model of the first design. |
-| [`analysis/impact/topology`](analysis/impact/topology) | SIMP topology optimisation of the side-plate windows, and a printed-mass estimate calibrated against a slicer. |
+| [`analysis/impact/topology`](analysis/impact/topology) | SIMP topology optimization of the side-plate windows, and a printed-mass estimate calibrated against a slicer. |
 | [`analysis/impact/fea`](analysis/impact/fea) | A linear-elastic FEA pipeline that needs no commercial solver: STEP from Fusion, meshed by gmsh, solved in scikit-fem with quadratic tetrahedra. Results were cross-checked against Fusion's Static Stress study. |
-| [`analysis/impact/tpu_pad`](analysis/impact/tpu_pad) | A large-deflection beam model of one pad rib and a drop simulation of the cap, pad, holder and car on its tyres. This is a screening model and is not calibrated against a test. |
+| [`analysis/impact/tpu_pad`](analysis/impact/tpu_pad) | A large-deflection beam model of one pad rib and a drop simulation of the cap, pad, holder, and car on its tires. This is a screening model and is not calibrated against a test. |
 
 The drivetrain model says the speed run is limited by motor power, not by gearing. It predicts 1.1 to 1.3 m/s over 8 m, depending on the voltage that reaches the motor and on rolling drag, against the 1.25 m/s goal. On the ramp with 1 kg, first gear needs 4.7 N of the 8.2 N available at stall.
 
@@ -128,7 +132,7 @@ The Fusion 360 model was built and revised through Fusion's Python API. Every pa
 
 | File | Role |
 |---|---|
-| [`fusion/g17lib.py`](fusion/g17lib.py) | Sketch, extrude and transform helpers in millimetres and car coordinates |
+| [`fusion/g17lib.py`](fusion/g17lib.py) | Sketch, extrude, and transform helpers in millimeters and car coordinates |
 | [`fusion/g17build.py`](fusion/g17build.py) | Staged builders for every part, the assembly layout, joints and motion links, and the cam slot generator |
 | [`fusion/g17optF.py`](fusion/g17optF.py), [`fusion/g17styleG.py`](fusion/g17styleG.py) | Later passes: print clearances and deck ribs, then side-plate styling and buildability fixes |
 | [`fusion/t1build.py`](fusion/t1build.py) | Builders for the impact parts and the reinforced side plates |
@@ -139,7 +143,7 @@ Cloud file ids have been replaced with `YOUR_FILE_ID`, so the builders that open
 
 ## Build
 
-The chassis is PLA printed with 3 walls and 25 % grid infill, and the gears are PLA as well. The pad and the front wheels are Bambu TPU for AMS. The rear axle was designed as a turned 6061 hex bar, and the car as built runs a printed PLA axle of the same hex section on two F686ZZ flanged bearings. The rear wheels and tyres were bought separately.
+The chassis is PLA printed with 3 walls and 25 % grid infill, and the gears are PLA as well. The pad and the front wheels are Bambu TPU for AMS. The rear axle was designed as a turned 6061 hex bar, and the car as built runs a printed PLA axle of the same hex section on two F686ZZ flanged bearings. The rear wheels and tires were bought separately.
 
 | | Value | Goal |
 |---|---|---|
@@ -164,7 +168,7 @@ The full list with masses and sources is in [`docs/bill-of-materials.csv`](docs/
 
 ## Theme
 
-For the quality event the car wears a Bullet Bill shell in place of the impact cap, with an LED strip that glows through the gap at the tail and under the body. Decoration is excluded from the weight and cost events. Daniel Cai modelled the shell.
+For the quality event the car wears a Bullet Bill shell in place of the impact cap, with an LED strip that glows through the gap at the tail and under the body. Decoration is excluded from the weight and cost events. Daniel Cai modeled the shell.
 
 <p>
 <img src="media/photo-theme.jpg" width="56%" alt="The finished car inside its black Bullet Bill shell, glowing purple at the tail and underneath">
@@ -179,11 +183,11 @@ The Fusion model also has 3D arms, drawn to the proportions of a community model
 |---|---|
 | `analysis/` | Drivetrain, shift cam and impact calculations |
 | `fusion/` | Fusion 360 API scripts and the assembly layout |
-| `cad/step/` | STEP exports of all 28 printed parts, taken from the current Fusion assembly. Kit parts and bought hardware are not included. |
+| `cad/step/` | STEP files for the printed parts in the current assembly. Kit parts and bought hardware are not included. |
 | `drawings/` | Assembly drawing and rear axle drawing |
 | `docs/` | Bill of materials |
 | `media/` | Renders and animations used above |
 
 ## Credits
 
-Group 17, ME 371 fall 2026: Arthur Zhou, Daniel Cai, Diyun Zheng, Max Tomasella. Course staff supplied the kit and its CAD models, which are not included here. Printing and hardware through the Jackson Innovation Studio at UIUC and the team's own printers.
+Group 17, ME 371 Mechanical Design II (Robot Heptathlon), fall 2026: Arthur Zhou, Daniel Cai, Diyun Zheng, and Max Tomasella. Course staff supplied the kit and its CAD models, which are not included here. Printing and hardware through the Jackson Innovation Studio at UIUC and the team's own printers.
